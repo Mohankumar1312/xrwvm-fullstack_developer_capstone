@@ -16,7 +16,10 @@ def get_request(endpoint, **kwargs):
     if kwargs:
         for key, value in kwargs.items():
             params = params + key + "=" + value + "&"
-    request_url = backend_url.rstrip("/") + "/" + endpoint.lstrip("/") + ("?" + params if params else "")
+    base = backend_url.rstrip("/")
+    path = endpoint.lstrip("/")
+    query = f"?{params}" if params else ""
+    request_url = f"{base}/{path}{query}"
     print("GET from {} ".format(request_url))
     try:
         response = requests.get(request_url)
